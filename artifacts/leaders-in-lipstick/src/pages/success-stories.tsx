@@ -1,23 +1,31 @@
 import { Layout } from "@/components/layout/Layout";
-import { motion } from "framer-motion";
+import { RevealText } from "@/components/ui/reveal-text";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Quote } from "lucide-react";
 
 export default function SuccessStories() {
   return (
     <Layout>
-      <section className="pt-32 pb-24 md:pt-40 md:pb-32 bg-card text-center">
-        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-          <span className="text-primary uppercase tracking-widest text-sm font-bold mb-4 block">The Impact</span>
-          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8">Proof of Concept.</h1>
-          <p className="text-xl text-muted-foreground leading-relaxed font-light">
-            Read how our members and corporate partners have rewritten the rules of their industries.
-          </p>
+      <section className="pt-40 pb-32 md:pt-48 md:pb-40 bg-card text-center relative overflow-hidden border-b border-border/30">
+        <div className="absolute inset-0 opacity-[0.02] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] pointer-events-none mix-blend-overlay"></div>
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
+          <ScrollReveal>
+            <span className="text-primary uppercase tracking-widest text-sm font-bold mb-6 block">The Impact</span>
+          </ScrollReveal>
+          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8 leading-[1.1]">
+            <RevealText text="Proof of Concept." />
+          </h1>
+          <ScrollReveal delay={0.2}>
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-light mb-10">
+              Read how our members and corporate partners have rewritten the rules of their industries.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 gap-12">
+      <section className="py-32 bg-background">
+        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+          <div className="space-y-32">
             {[
               {
                 quote: "Before the Boardroom Mentorship program, I was waiting to be noticed. After 6 months, I negotiated a Chief Strategy Officer role with a 40% compensation increase.",
@@ -40,21 +48,19 @@ export default function SuccessStories() {
                 role: "Founder, Creative Agency",
               }
             ].map((story, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-card p-10 border border-border relative"
-              >
-                <Quote className="w-12 h-12 text-primary/20 absolute top-8 left-8" />
-                <p className="text-xl font-serif leading-relaxed mb-8 relative z-10 pt-4">"{story.quote}"</p>
-                <div>
-                  <div className="font-bold font-serif text-lg">{story.name}</div>
-                  <div className="text-sm text-muted-foreground uppercase tracking-wider font-bold mt-1">{story.role}</div>
+              <ScrollReveal key={i} delay={0.1}>
+                <div className="relative border-l-2 border-primary/30 pl-6 md:pl-12 py-4 group hover:border-primary transition-colors duration-500">
+                  <Quote className="w-12 h-12 text-primary/10 absolute -left-6 -top-6 transition-transform duration-500 group-hover:-translate-y-2 group-hover:text-primary/20" />
+                  <p className="text-2xl md:text-4xl font-serif leading-relaxed md:leading-tight mb-8 relative z-10 text-foreground/90">"{story.quote}"</p>
+                  <div className="flex items-center gap-6">
+                    <div className="w-12 h-1 bg-primary/30 group-hover:bg-primary group-hover:w-20 transition-all duration-500"></div>
+                    <div>
+                      <div className="font-bold font-serif text-xl">{story.name}</div>
+                      <div className="text-xs text-primary uppercase tracking-widest font-bold mt-1">{story.role}</div>
+                    </div>
+                  </div>
                 </div>
-              </motion.div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

@@ -1,4 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
+import { RevealText } from "@/components/ui/reveal-text";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,7 +21,7 @@ const formSchema = z.object({
 
 export default function Contact() {
   const { toast } = useToast();
-  
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -41,14 +43,21 @@ export default function Contact() {
 
   return (
     <Layout>
-      <section className="pt-32 pb-24 md:pt-40 md:pb-24 bg-card border-b border-border">
-        <div className="container mx-auto px-4 md:px-6">
+      <section className="pt-40 pb-32 md:pt-48 md:pb-40 bg-card border-b border-border/30 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] pointer-events-none mix-blend-overlay"></div>
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-4xl">
-            <span className="text-primary uppercase tracking-widest text-sm font-bold mb-4 block">Connect</span>
-            <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8">Take Your Seat.</h1>
-            <p className="text-xl text-muted-foreground leading-relaxed font-light">
-              Whether you're inquiring about membership, corporate partnerships, or press—we're ready to start the conversation.
-            </p>
+            <ScrollReveal>
+              <span className="text-primary uppercase tracking-widest text-sm font-bold mb-6 block">Connect</span>
+            </ScrollReveal>
+            <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8 leading-[1.1]">
+              <RevealText text="Take Your Seat." />
+            </h1>
+            <ScrollReveal delay={0.2}>
+              <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-light max-w-3xl">
+                Whether you're inquiring about membership, corporate partnerships, or press—we're ready to start the conversation.
+              </p>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -56,12 +65,12 @@ export default function Contact() {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-16">
-            
-            <div>
-              <h2 className="font-serif text-3xl font-bold mb-8">Direct Inquiry</h2>
+
+            <ScrollReveal>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8">Direct Inquiry</h2>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-2 gap-6">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <FormField
                       control={form.control}
                       name="name"
@@ -69,7 +78,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="uppercase tracking-widest text-xs font-bold text-muted-foreground">Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="Alexandra Sterling" className="rounded-none border-border bg-card focus-visible:ring-primary" {...field} />
+                            <Input placeholder="Alexandra Sterling" className="rounded-none border-border/50 bg-card h-14 focus-visible:ring-primary focus-visible:border-primary transition-colors" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -82,7 +91,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="uppercase tracking-widest text-xs font-bold text-muted-foreground">Work Email</FormLabel>
                           <FormControl>
-                            <Input placeholder="alex@company.com" className="rounded-none border-border bg-card focus-visible:ring-primary" {...field} />
+                            <Input placeholder="alex@company.com" className="rounded-none border-border/50 bg-card h-14 focus-visible:ring-primary focus-visible:border-primary transition-colors" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -90,7 +99,7 @@ export default function Contact() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <FormField
                       control={form.control}
                       name="company"
@@ -98,7 +107,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="uppercase tracking-widest text-xs font-bold text-muted-foreground">Company</FormLabel>
                           <FormControl>
-                            <Input placeholder="Optional" className="rounded-none border-border bg-card focus-visible:ring-primary" {...field} />
+                            <Input placeholder="Optional" className="rounded-none border-border/50 bg-card h-14 focus-visible:ring-primary focus-visible:border-primary transition-colors" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -111,8 +120,8 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="uppercase tracking-widest text-xs font-bold text-muted-foreground">Inquiry Type</FormLabel>
                           <FormControl>
-                            <select 
-                              className="flex h-10 w-full rounded-none border border-border bg-card px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50"
+                            <select
+                              className="flex h-14 w-full rounded-none border border-border/50 bg-card px-4 py-2 text-base focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                               {...field}
                             >
                               <option value="membership">Membership Application</option>
@@ -134,10 +143,10 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel className="uppercase tracking-widest text-xs font-bold text-muted-foreground">Message</FormLabel>
                         <FormControl>
-                          <Textarea 
-                            placeholder="How can we help you?" 
-                            className="min-h-[150px] rounded-none border-border bg-card focus-visible:ring-primary" 
-                            {...field} 
+                          <Textarea
+                            placeholder="How can we help you?"
+                            className="min-h-[180px] rounded-none border-border/50 bg-card p-4 focus-visible:ring-primary focus-visible:border-primary transition-colors resize-none"
+                            {...field}
                           />
                         </FormControl>
                         <FormMessage />
@@ -145,48 +154,24 @@ export default function Contact() {
                     )}
                   />
 
-                  <Button type="submit" size="lg" className="rounded-none bg-primary hover:bg-primary/90 text-white px-10">
+                  <Button type="submit" size="lg" className="rounded-none bg-primary hover:bg-secondary hover:text-foreground text-white px-12 h-14 text-base w-full md:w-auto transition-colors">
                     Submit Inquiry
                   </Button>
                 </form>
               </Form>
-            </div>
+            </ScrollReveal>
 
-            <div className="space-y-12 md:pl-12">
+            <ScrollReveal delay={0.2} className="space-y-12 md:pl-12 lg:pl-16 mt-12 md:mt-0">
               <div>
-                <h2 className="font-serif text-3xl font-bold mb-8">Headquarters</h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <MapPin className="w-6 h-6 text-primary shrink-0" />
-                    <div>
-                      <h4 className="font-bold font-serif mb-1">New York</h4>
-                      <p className="text-muted-foreground font-light">One World Trade Center<br/>Suite 4500<br/>New York, NY 10007</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <MapPin className="w-6 h-6 text-primary shrink-0" />
-                    <div>
-                      <h4 className="font-bold font-serif mb-1">London</h4>
-                      <p className="text-muted-foreground font-light">Level 39, One Canada Square<br/>Canary Wharf<br/>London E14 5AB</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-2xl font-bold mb-6">Direct Lines</h2>
+                <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8">Direct Contact</h2>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <Mail className="w-5 h-5 text-primary" />
-                    <a href="mailto:executive@leadersinlipstick.com" className="text-foreground hover:text-primary transition-colors">executive@leadersinlipstick.com</a>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <Phone className="w-5 h-5 text-primary" />
-                    <a href="tel:+12125550199" className="text-foreground hover:text-primary transition-colors">+1 (212) 555-0199</a>
+                  <div className="flex items-center gap-4 group">
+                    <Mail className="w-5 h-5 text-primary transition-transform group-hover:scale-110 duration-300" />
+                    <a href="mailto:contact@sijivarghese.com" className="text-base text-foreground hover:text-primary transition-colors">contact@sijivarghese.com</a>
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>

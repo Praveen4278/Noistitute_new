@@ -1,61 +1,91 @@
 import { Layout } from "@/components/layout/Layout";
-import { motion } from "framer-motion";
+import { RevealText } from "@/components/ui/reveal-text";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { InteractiveList, InteractiveListItemProps } from "@/components/ui/interactive-list";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Star, Crown, TrendingUp } from "lucide-react";
 
-const programs = [
+const programCategories = [
   {
-    category: "Executive Mastery",
-    icon: <Crown className="w-6 h-6 text-primary" />,
+    category: "Professional Excellence",
     items: [
       {
-        title: "Boardroom Mentorship",
-        desc: "A 6-month intensive for directors and VP-level leaders preparing for C-suite transition.",
-        duration: "6 Months",
-        format: "Hybrid"
+        id: "executive-presence",
+        title: "Executive Presence",
+        description: "A workshop that helps understand, etch, demonstrate and practice one’s executive personality quotient. Focus on the effective and conscious use of body, tonality, and posture to create impact.",
+        details: [
+          { label: "Focus", value: "Mindset & Body" },
+          { label: "Method", value: "Experiential" }
+        ],
+        image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2069&auto=format&fit=crop",
+        link: "/contact",
+        actionText: "Explore"
       },
       {
-        title: "Strategic Thinking & Influence",
-        desc: "Master the chess game of corporate dynamics. Learn to shape outcomes before the meeting starts.",
-        duration: "8 Weeks",
-        format: "Online Cohort"
+        id: "presentation-engineering",
+        title: "Presentation Engineering",
+        description: "A workshop for enhanced presentation design, confidence and delivery and increased audience engagement. Convert ideas to business cases using strategic value propositioning.",
+        details: [
+          { label: "Skill", value: "Communication" },
+          { label: "Outcome", value: "Audience Impact" }
+        ],
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2940&auto=format&fit=crop",
+        link: "/contact",
+        actionText: "Explore"
       }
     ]
   },
   {
-    category: "Brand & Authority",
-    icon: <Star className="w-6 h-6 text-primary" />,
+    category: "Service Excellence",
     items: [
       {
-        title: "Personal Brand Building",
-        desc: "Transform your expertise into industry authority. Craft a narrative that attracts high-level opportunities.",
-        duration: "4 Weeks",
-        format: "Online Cohort"
+        id: "customer-centric",
+        title: "The Customer Centric Leader",
+        description: "Certifying managers on critical service skills and creating a customer-centric culture within teams through coaching, training, and leading by examples.",
+        details: [
+          { label: "Role", value: "Leadership" },
+          { label: "Focus", value: "Culture" }
+        ],
+        image: "https://images.unsplash.com/photo-1588702545922-762881881b21?q=80&w=2940&auto=format&fit=crop",
+        link: "/contact"
       },
       {
-        title: "LinkedIn Authority Building",
-        desc: "Tactical execution for executives to dominate thought leadership on the world's largest professional network.",
-        duration: "Self-Paced",
-        format: "Digital Course"
+        id: "branded-service",
+        title: "Branded Customer Service",
+        description: "A brand lab that helps define the Service DNA, competitive advantage, and On-Brand behaviors to present a unified face to end customers.",
+        details: [
+          { label: "Focus", value: "Brand DNA" },
+          { label: "Method", value: "Brand Lab" }
+        ],
+        image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=2874&auto=format&fit=crop",
+        link: "/contact"
       }
     ]
   },
   {
-    category: "Founder & Entrepreneur",
-    icon: <TrendingUp className="w-6 h-6 text-primary" />,
+    category: "Team & Outbound",
     items: [
       {
-        title: "Startup Leadership Edge",
-        desc: "For female founders scaling from Seed to Series B. Manage boards, build culture, and lead through hyper-growth.",
-        duration: "12 Weeks",
-        format: "Hybrid Cohort"
+        id: "outbound",
+        title: "Outbound Collaborative",
+        description: "An outbound workshop that challenges leadership and team skills towards themes like peak performance, initiative, and result-orientation.",
+        details: [
+          { label: "Focus", value: "Teamwork" },
+          { label: "Type", value: "Outbound" }
+        ],
+        image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2832&auto=format&fit=crop",
+        link: "/contact"
       },
       {
-        title: "Negotiation Masterclass",
-        desc: "From term sheets to vendor contracts. Learn the aggressive, elegant negotiation strategies that win.",
-        duration: "2 Days",
-        format: "In-Person Intensive"
+        id: "theatre",
+        title: "Theatre of the Oppressed",
+        description: "A workshop focusing on engagement and feedback using theatre, art, dance, and movement therapy to confront corporate issues.",
+        details: [
+          { label: "Method", value: "Art Therapy" },
+          { label: "Focus", value: "Dialoguing" }
+        ],
+        image: "https://images.unsplash.com/photo-1554200876-56c2f25224fa?q=80&w=2940&auto=format&fit=crop",
+        link: "/contact"
       }
     ]
   }
@@ -64,56 +94,39 @@ const programs = [
 export default function Programs() {
   return (
     <Layout>
-      <section className="pt-32 pb-24 md:pt-40 md:pb-32 bg-card border-b border-border">
-        <div className="container mx-auto px-4 md:px-6">
+      <section className="pt-40 pb-32 md:pt-48 md:pb-40 bg-card border-b border-border/30 relative overflow-hidden">
+        {/* Subtle dynamic background noise/texture */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-4xl">
-            <span className="text-primary uppercase tracking-widest text-sm font-bold mb-4 block">The Curriculum</span>
-            <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8">Sharpen Your Edge.</h1>
-            <p className="text-xl text-muted-foreground leading-relaxed font-light max-w-2xl">
-              Elite curriculum designed by operators, for operators. No fluff. Just tactical, high-leverage frameworks to scale your impact.
-            </p>
+            <ScrollReveal>
+              <span className="text-primary uppercase tracking-widest text-sm font-bold mb-6 block">The Curriculum</span>
+            </ScrollReveal>
+            <h1 className="font-serif text-5xl md:text-7xl font-bold mb-8">
+              <RevealText text="Sharpen Your Edge." />
+            </h1>
+            <ScrollReveal delay={0.2}>
+              <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-light max-w-3xl">
+                Elite curriculum designed by operators, for operators. No fluff. Just tactical, high-leverage frameworks to scale your impact.
+              </p>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-background">
+      <section className="py-32 bg-background">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="space-y-32">
-            {programs.map((category, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                <div className="flex items-center gap-4 mb-12 border-b border-border pb-4">
-                  {category.icon}
-                  <h2 className="font-serif text-3xl font-bold">{category.category}</h2>
-                </div>
+          <div className="space-y-40">
+            {programCategories.map((category, idx) => (
+              <div key={idx} className="relative">
+                <ScrollReveal>
+                  <h2 className="font-serif text-3xl md:text-4xl font-bold mb-10 text-foreground/90 pl-4 md:pl-8 border-l-4 border-primary">
+                    {category.category}
+                  </h2>
+                </ScrollReveal>
                 
-                <div className="grid md:grid-cols-2 gap-8">
-                  {category.items.map((program, pIdx) => (
-                    <div key={pIdx} className="bg-card border border-border p-8 hover:border-primary/50 transition-colors group">
-                      <div className="flex justify-between items-start mb-6">
-                        <h3 className="font-serif text-2xl font-bold max-w-[80%]">{program.title}</h3>
-                        <BookOpen className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                      </div>
-                      <p className="text-muted-foreground mb-8 font-light min-h-[4rem]">{program.desc}</p>
-                      
-                      <div className="flex items-center justify-between mt-auto">
-                        <div className="flex gap-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                          <span>{program.duration}</span>
-                          <span>•</span>
-                          <span>{program.format}</span>
-                        </div>
-                        <Button variant="ghost" className="rounded-none group-hover:bg-primary group-hover:text-white transition-all h-10 w-10 p-0">
-                          <ArrowRight className="w-5 h-5" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+                <InteractiveList items={category.items} />
+              </div>
             ))}
           </div>
         </div>
